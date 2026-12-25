@@ -34,6 +34,8 @@ from weather_service import (
     TEMP_BIN_COLORS,
 )
 
+TAIPEI_TZ = datetime.timezone(datetime.timedelta(hours=8))
+
 REGION_COORDS: Dict[str, Dict[str, Any]] = {
     "北部地區": {"lat": 25.0330, "lon": 121.5654, "city": "臺北 Taipei"},
     "中部地區": {"lat": 24.1477, "lon": 120.6736, "city": "臺中 Taichung"},
@@ -96,9 +98,22 @@ def build_pages_data(
                 if len(parsed) >= 42:
                     raw_records = parsed
                     source_name = "Live CWA API (F-C0032-003)"
-            except Exception:
+                else:
+                    print(
+                        f"[WARN] Live CWA API returned {len(parsed)} records (expected >= 42); falling back.",
+                        file=sys.stderr,
+                    )
+            except Exception as exc:
                 # Live fetch failed; fall through to cached DB or fixture
-                pass
+                print(
+                    f"[WARN] Live CWA API fetch failed ({type(exc).__name__}: {exc}); falling back.",
+                    file=sys.stderr,
+                )
+        else:
+            print(
+                "[WARN] CWA_API_KEY is not configured; falling back to local DB or offline fixture.",
+                file=sys.stderr,
+            )
 
     # 2. Fallback to local SQLite database if live fetch not performed or failed
     if not raw_records and db_path.exists() and not force_fixture:
@@ -161,7 +176,7 @@ def build_pages_data(
 
     payload: Dict[str, Any] = {
         "metadata": {
-            "generated_at": datetime.datetime.now(datetime.timezone.utc).astimezone().isoformat(),
+            "generated_at": datetime.datetime.now(TAIPEI_TZ).isoformat(),
             "source": source_name,
             "total_records": len(enriched_records),
             "total_regions": len(regions_list),

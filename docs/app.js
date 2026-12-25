@@ -21,7 +21,7 @@ let currentDate = "";
 
 async function init() {
   try {
-    const response = await fetch("data/forecast.json");
+    const response = await fetch("data/forecast.json", { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`Failed to load forecast data (HTTP ${response.status})`);
     }
@@ -39,7 +39,8 @@ function setupUI() {
   const statusEl = document.getElementById("statusBadge");
 
   const isLive = meta.source && meta.source.toLowerCase().includes("live");
-  statusEl.textContent = `${isLive ? "🟢" : "📦"} 資料來源: ${meta.source} (更新: ${meta.generated_at.slice(0, 10)})`;
+  const updatedText = meta.generated_at ? meta.generated_at.slice(0, 16).replace("T", " ") : "未知";
+  statusEl.textContent = `${isLive ? "🟢" : "📦"} 資料來源: ${meta.source} (更新: ${updatedText})`;
   statusEl.className = isLive ? "status-badge live" : "status-badge";
 
   // Setup Date and Region options

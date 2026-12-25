@@ -15,7 +15,7 @@ on:
     - cron: '0 22 * * *' # Daily at 06:00 UTC+8 (22:00 UTC)
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -24,24 +24,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
-      - name: Install minimal Python dependencies
+      - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests python-dotenv
+          pip install -r requirements.txt
 
       - name: Build Pages forecast data
         env:
@@ -49,14 +49,56 @@ jobs:
         run: |
           python scripts/build_pages_data.py
 
+      - name: Run verification tests
+        run: |
+          pytest -v
+          node --check docs/app.js
+
+      - name: Commit and push live snapshot to main
+        run: |
+          eval "$(python - <<'PY'
+          import json, shlex
+          with open("docs/data/forecast.json", encoding="utf-8") as f:
+              meta = json.load(f).get("metadata", {})
+          print(f"FC_SOURCE={shlex.quote(str(meta.get('source', '')))}")
+          print(f"GEN_AT={shlex.quote(str(meta.get('generated_at', '')))}")
+          PY
+          )"
+
+          if [ "$FC_SOURCE" != "Live CWA API (F-C0032-003)" ]; then
+            echo "[WARN] Skipping commit because snapshot is not live (source=$FC_SOURCE)."
+            exit 0
+          fi
+
+          git add docs/data/forecast.json
+          if git diff --cached --quiet; then
+            echo "[INFO] No forecast snapshot changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(data): refresh CWA forecast snapshot (${GEN_AT})"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: 'docs'
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
