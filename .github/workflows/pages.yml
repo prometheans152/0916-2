@@ -12,7 +12,7 @@ on:
       - '.github/workflows/pages.yml'
   workflow_dispatch:
   schedule:
-    - cron: '0 22 * * *' # Daily at 06:00 UTC+8 (22:00 UTC)
+    - cron: '5 * * * *' # Hourly at minute :05
 
 permissions:
   contents: write
