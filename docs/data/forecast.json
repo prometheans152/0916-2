@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-26T19:28:42.143750+08:00",
+    "generated_at": "2026-12-27T01:24:57.650490+08:00",
     "source": "Live CWA API (F-C0032-003)",
     "total_records": 42,
     "total_regions": 6,
@@ -53,27 +53,15 @@
     "東南部地區"
   ],
   "dates": [
-    "2026-12-26",
     "2026-12-27",
     "2026-12-28",
     "2026-12-29",
     "2026-12-30",
     "2026-12-31",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-01-02"
   ],
   "records": [
-    {
-      "regionName": "中部地區",
-      "dataDate": "2026-12-26",
-      "mint": 10,
-      "maxt": 13,
-      "avg_t": 11.5,
-      "temp_bin": "< 20°C",
-      "temp_color": "#1f77b4",
-      "lat": 24.1477,
-      "lon": 120.6736,
-      "city": "臺中 Taichung"
-    },
     {
       "regionName": "中部地區",
       "dataDate": "2026-12-27",
@@ -147,16 +135,16 @@
       "city": "臺中 Taichung"
     },
     {
-      "regionName": "北部地區",
-      "dataDate": "2026-12-26",
-      "mint": 9,
-      "maxt": 11,
-      "avg_t": 10.0,
+      "regionName": "中部地區",
+      "dataDate": "2027-01-02",
+      "mint": 14,
+      "maxt": 18,
+      "avg_t": 16.0,
       "temp_bin": "< 20°C",
       "temp_color": "#1f77b4",
-      "lat": 25.033,
-      "lon": 121.5654,
-      "city": "臺北 Taipei"
+      "lat": 24.1477,
+      "lon": 120.6736,
+      "city": "臺中 Taichung"
     },
     {
       "regionName": "北部地區",
@@ -231,16 +219,16 @@
       "city": "臺北 Taipei"
     },
     {
-      "regionName": "南部地區",
-      "dataDate": "2026-12-26",
+      "regionName": "北部地區",
+      "dataDate": "2027-01-02",
       "mint": 12,
       "maxt": 15,
       "avg_t": 13.5,
       "temp_bin": "< 20°C",
       "temp_color": "#1f77b4",
-      "lat": 22.6273,
-      "lon": 120.3014,
-      "city": "高雄 Kaohsiung"
+      "lat": 25.033,
+      "lon": 121.5654,
+      "city": "臺北 Taipei"
     },
     {
       "regionName": "南部地區",
@@ -315,16 +303,16 @@
       "city": "高雄 Kaohsiung"
     },
     {
-      "regionName": "東北部地區",
-      "dataDate": "2026-12-26",
-      "mint": 10,
-      "maxt": 12,
-      "avg_t": 11.0,
+      "regionName": "南部地區",
+      "dataDate": "2027-01-02",
+      "mint": 15,
+      "maxt": 23,
+      "avg_t": 19.0,
       "temp_bin": "< 20°C",
       "temp_color": "#1f77b4",
-      "lat": 24.757,
-      "lon": 121.753,
-      "city": "宜蘭 Yilan"
+      "lat": 22.6273,
+      "lon": 120.3014,
+      "city": "高雄 Kaohsiung"
     },
     {
       "regionName": "東北部地區",
@@ -399,16 +387,16 @@
       "city": "宜蘭 Yilan"
     },
     {
-      "regionName": "東南部地區",
-      "dataDate": "2026-12-26",
-      "mint": 14,
+      "regionName": "東北部地區",
+      "dataDate": "2027-01-02",
+      "mint": 13,
       "maxt": 15,
-      "avg_t": 14.5,
+      "avg_t": 14.0,
       "temp_bin": "< 20°C",
       "temp_color": "#1f77b4",
-      "lat": 22.7583,
-      "lon": 121.1444,
-      "city": "臺東 Taitung"
+      "lat": 24.757,
+      "lon": 121.753,
+      "city": "宜蘭 Yilan"
     },
     {
       "regionName": "東南部地區",
@@ -483,16 +471,16 @@
       "city": "臺東 Taitung"
     },
     {
-      "regionName": "東部地區",
-      "dataDate": "2026-12-26",
-      "mint": 13,
-      "maxt": 14,
-      "avg_t": 13.5,
+      "regionName": "東南部地區",
+      "dataDate": "2027-01-02",
+      "mint": 16,
+      "maxt": 17,
+      "avg_t": 16.5,
       "temp_bin": "< 20°C",
       "temp_color": "#1f77b4",
-      "lat": 23.9872,
-      "lon": 121.6015,
-      "city": "花蓮 Hualien"
+      "lat": 22.7583,
+      "lon": 121.1444,
+      "city": "臺東 Taitung"
     },
     {
       "regionName": "東部地區",
@@ -560,6 +548,18 @@
       "mint": 16,
       "maxt": 20,
       "avg_t": 18.0,
+      "temp_bin": "< 20°C",
+      "temp_color": "#1f77b4",
+      "lat": 23.9872,
+      "lon": 121.6015,
+      "city": "花蓮 Hualien"
+    },
+    {
+      "regionName": "東部地區",
+      "dataDate": "2027-01-02",
+      "mint": 15,
+      "maxt": 16,
+      "avg_t": 15.5,
       "temp_bin": "< 20°C",
       "temp_color": "#1f77b4",
       "lat": 23.9872,
